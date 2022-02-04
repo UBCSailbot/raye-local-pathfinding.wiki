@@ -1,6 +1,6 @@
 The installation process consists of installing OMPL with Python bindings, installing ROS, setting up your ROS workspace, and setting up OpenCPN for visualization.
 
-# Setting up ROS Workspace
+## Setting up ROS Workspace
 
 1. Install ROS Melodic on Ubuntu 18.04 (or similar): http://wiki.ros.org/melodic/Installation
 
@@ -31,11 +31,11 @@ The installation process consists of installing OMPL with Python bindings, insta
     source devel/setup.bash
     ```
 
-# Installing OMPL
+## Installing OMPL
 
 ROS requires Python2, so we will have a custom ompl installation script for this task. This may take 7-16 hours, as the creation of Python bindings takes a very long time. If you encounter errors in this process, try to run the commands in the script individually and identify where you are having difficulties
 
-## Option 1 (Recommended): Installation on the host computer
+### Option 1 (Recommended): Installation on the host computer
 
 Installation on the host computer requires running the commands that are in the Dockerfile directly on your computer. A bash script has been made with the same instructions as the Dockerfile to run this.
 
@@ -62,7 +62,7 @@ Installation on the host computer requires running the commands that are in the 
 
 If the script stops, copy the output to a text file. You can try running the script line by line instead to find where the error occurs. If you get stuck, you can contact Tyler Lum (tylergwlum@gmail.com) for questions.
 
-## Option 2: Pulling Docker Image From DockerHub
+### Option 2: Pulling Docker Image From DockerHub
 
 You can also pull a Docker image from DockerHub by running `docker pull tylerlum/ros_ompl_python_2:11.2020.V2`, which was updated as of November 2020. Then you can run: `docker run -it tylerlum/ros_ompl_python_2:11.2020.V2`
 
@@ -76,7 +76,7 @@ docker run -it \
     tylerlum/ros_ompl_python_2:11.2020.V2
 ```
 
-## Option 3: Creating Docker Image From Scratch (Not recommended)
+### Option 3: Creating Docker Image From Scratch (Not recommended)
 
 * Navigate to the `install` directory: `cd install`
 
