@@ -161,7 +161,7 @@ Type `rostopic pub /new_boats ...` and press Tab twice to generate a message tem
 
 Type `rostopic pub /delete_boats` and press Tab twice. Fill in the ID of the boats you want to remove.
 
-#### Add boats using other methods
+**Add boats using other methods**
 
 Type `rostopic pub /boat_on_path ...` and press Tab twice.
 
