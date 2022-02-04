@@ -1,6 +1,6 @@
 Wandb Homepage: https://wandb.ai/home
 
-# Login
+## Login
 Login to Wandb using Python's interactive mode
 ``` console
 $ python
@@ -18,17 +18,17 @@ wandb: You can find your API key in your browser here: https://wandb.ai/authoriz
 wandb: Paste an API key from your profile and hit enter: 
 ```
 
-# Usage
+## Usage
 Set the `wandb` launch argument to true
 ```
 roslaunch local_pathfinding <launch file> wandb:=true <other launch arguments>
 ```
 
-# Changing Projects
+## Changing Projects
 1. Create the project on the Wandb website if it does not yet exist
 2. Update the `project` argument of `wandb.init()` in [`python/wandb_log.py`](https://github.com/UBCSailbot/local-pathfinding/blob/master/python/wandb_log.py)
 
-# Running Offline
+## Running Offline
 1. Set the `WANDB_MODE` environment variable to `offline`: 
     ```
     export WANDB_MODE=offline
@@ -41,8 +41,8 @@ roslaunch local_pathfinding <launch file> wandb:=true <other launch arguments>
     - Run directories can be found in `~/.ros/wandb/`
     - The run directory of the latest run is pointed to by the symbolic link `latest-run`: `wandb sync ~/.ros/wandb/latest-run`
 
-# Bugs
-## protobuf version incompatible
+## Bugs
+### protobuf version incompatible
 Error traceback:
 ```
 Traceback (most recent call last):
