@@ -1,6 +1,6 @@
 Run the installation instructions [here](https://github.com/UBCSailbot/local-pathfinding/wiki/Installation-Instructions) before running.
 
-# Running Local Pathfinding Main Loop + Mock Inputs + Visualizer 
+## Running Local Pathfinding Main Loop + Mock Inputs + Visualizer 
 
 The easiest way to run the local pathfinding system with ROS is to use multiple terminals. For each terminal, you will need to run `source ~/catkin_ws/devel/setup.bash` before running other commands (you can put this in your `~/.bashrc` file as well to do this automatically). To run the full pathfinding simulation, you can run: `roslaunch local_pathfinding all.launch"`. This runs:
 
@@ -12,15 +12,13 @@ The easiest way to run the local pathfinding system with ROS is to use multiple 
 
 ![UBC Sailbot Local Pathfinding All Launch Aug 11 2021](https://user-images.githubusercontent.com/26510814/129068295-df42f08d-37a3-4b7c-9e50-b219e24ed2b6.png)
 
-## Visualizing the simulation
+### Visualizing the simulation
 
 The pathfinding tries to avoid large turns, avoid sailing upwind or downwind, and minimize the path length. It prefers straight line paths if possible, but when the wind does not permit, it will generate paths with tacking maneuvers. The cost function to create these tacking paths was developed from a sailboat reactive planning paper, which can be found [here](https://github.com/UBCSailbot/local-pathfinding/blob/master/docs/Tacking_Paper.pdf).
 
 The local path visualizer creates a visualization of the system, which is shown below. The red triangle is the autonomous sailboat, the star is the next global waypoint, the light red circle/wedges are other boats, the dark blue circle/wedges are the projected positions of other boats, and the top left arrow shows the direction of the wind. Note that the local path avoid sailing upwind by sailing at a 45 degree angle with respect to the wind and that the local path only avoids the projected positions of other boats, which incentivizes it to sail behind other boats.
 
 ![Figure_1-1](https://user-images.githubusercontent.com/26510814/125178013-89033e80-e195-11eb-95f3-0143269f00fa.png)
-
-### OpenCPN
 
 You can also open OpenCPN to visualize the path finding progression over the entire map.
 
@@ -80,7 +78,7 @@ You can also open OpenCPN to visualize the path finding progression over the ent
 </p>
 </details>
 
-## Arguments for all.launch
+### Arguments for all.launch
 
 All of the arguments for `all.launch` are optional. Below is a non-exhaustive list of the arguments:
 
@@ -100,7 +98,7 @@ All of the arguments for `all.launch` are optional. Below is a non-exhaustive li
 
 * `wandb` - Bool value that sets if data should be logged to [wandb](https://wandb.ai/ubcsailbot) for analysis. Need to login with UBC Sailbot credentials to log. Default: `false`.
 
-## Run a specific saved pathfinding scenario
+### Run a specific saved pathfinding scenario
 
 <details><summary>Click me to expand</b></summary>
 <p>
@@ -128,7 +126,7 @@ You can create your own unit test files by copying the json files here, or by st
 </p>
 </details>
 
-## Interacting with the simulator
+### Interacting with the simulator
 
 During a simulation, you can run:
 
@@ -148,7 +146,7 @@ During a simulation, you can run:
 
 * `rosparam set /obstacle_type <selected_obstacle_type>` (replace <selected_obstacle_type> with the one you want) to change the obstacle representation type. Accepted values are described in the arguments section above.
 
-### Add or remove AIS boats
+#### Add or remove AIS boats
 
 <details><summary>Click me to expand</b></summary>
 <p>
@@ -180,6 +178,6 @@ specify the addType as one of the following options:
 </p>
 </details>
 
-## Seeing more information about a simulation
+### Seeing more information about a simulation
 
 You can run `rostopic echo /` then press TAB repeatedly to see the available topics for listening. One of the most useful is `rostopic echo /localPathCostBreakdown` to see how the local path cost is being calculated.
