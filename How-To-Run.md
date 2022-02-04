@@ -24,7 +24,7 @@ You can also open OpenCPN to visualize the path finding progression over the ent
 
 ![opencpn_visualizer](https://user-images.githubusercontent.com/26510814/125177064-cb288200-e18d-11eb-8ffd-29df13ef60e3.png)
 
-<details><summary><b>OpenCPN Setup Instructions</b></summary>
+<h3><details><summary>OpenCPN Setup Instructions</summary>
 <p>
 
 > These instructions assume that you've already got local_pathfinding set up withing the `src` directory of a catkin workspace. Also, the `catkin_make` and `source` commands have been omitted.
@@ -76,6 +76,7 @@ Enable _Show this dashboard_, and add the _True Wind Angle and Speed_ instrument
 
 </p>
 </details>
+</h3>
 
 ## Arguments for all.launch
 
