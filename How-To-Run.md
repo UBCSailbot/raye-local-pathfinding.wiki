@@ -180,6 +180,6 @@ specify the addType as one of the following options:
 </p>
 </details>
 
-## See more information about a simulation
+## Seeing more information about a simulation
 
 You can run `rostopic echo /` then press TAB repeatedly to see the available topics for listening. One of the most useful is `rostopic echo /localPathCostBreakdown` to see how the local path cost is being calculated.
