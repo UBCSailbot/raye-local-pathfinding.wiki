@@ -17,7 +17,7 @@ To ensure that the codebase stays clean, we will be using [flake8](https://flake
     flake8 --statistics --max-line-length 120 <path_to_file>
     ```
 
-## Setup flake8 linting on VS Code
+## Setup linting on VS Code
 
 1. Open the Command Palette (Ctrl+Shift+P) and enter and select Preferences: Open Settings (JSON)
 2. This opens the settings.json file. Add the following lines somewhere after the first line and before the last line, then save it
