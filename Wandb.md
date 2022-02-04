@@ -24,11 +24,11 @@ Set the `wandb` launch argument to true
 roslaunch local_pathfinding <launch file> wandb:=true <other launch arguments>
 ```
 
-## Changing Projects
+### Changing Projects
 1. Create the project on the Wandb website if it does not yet exist
 2. Update the `project` argument of `wandb.init()` in [`python/wandb_log.py`](https://github.com/UBCSailbot/local-pathfinding/blob/master/python/wandb_log.py)
 
-## Running Offline
+### Running Offline
 1. Set the `WANDB_MODE` environment variable to `offline`: 
     ```
     export WANDB_MODE=offline
