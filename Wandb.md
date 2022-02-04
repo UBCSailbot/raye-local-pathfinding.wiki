@@ -1,4 +1,4 @@
-[Wandb Homepage](https://wandb.ai/home)
+Wandb Homepage: https://wandb.ai/home
 
 # Login
 Login to Wandb using Python's interactive mode
