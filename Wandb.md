@@ -1,6 +1,7 @@
 [Wandb Homepage](https://wandb.ai/home)
 
 # Login
+Login to Wandb using Python's interactive mode in the terminal
 ``` console
 $ python
 Python 2.7.17 (default, Feb 27 2021, 15:10:58) 
