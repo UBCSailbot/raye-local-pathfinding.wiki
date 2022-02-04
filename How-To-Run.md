@@ -24,7 +24,9 @@ You can also open OpenCPN to visualize the path finding progression over the ent
 
 ![opencpn_visualizer](https://user-images.githubusercontent.com/26510814/125177064-cb288200-e18d-11eb-8ffd-29df13ef60e3.png)
 
-<h3><details><summary>OpenCPN Setup Instructions</summary>
+### How to setup OpenCPN for visualisation
+
+<details><summary>Click me to expand</b></summary>
 <p>
 
 > These instructions assume that you've already got local_pathfinding set up withing the `src` directory of a catkin workspace. Also, the `catkin_make` and `source` commands have been omitted.
@@ -39,21 +41,21 @@ You can also open OpenCPN to visualize the path finding progression over the ent
 
 2. **Configure OpenCPN to listen to UDP port `localhost:65500`**
 
-Press the Options button
-![DeepinSkjermbilde_velg-område_20200125191044](https://user-images.githubusercontent.com/1413378/73130065-721f5b00-3fa6-11ea-9b8f-b517839fd508.png)
+    Press the Options button
 
-Under connections, add a new UDP connection at `0.0.0.0:65500`. Make sure to check _Receive Input on this Port_. 
+    ![DeepinSkjermbilde_velg-område_20200125191044](https://user-images.githubusercontent.com/1413378/73130065-721f5b00-3fa6-11ea-9b8f-b517839fd508.png)
 
-![DeepinSkjermbilde_Navigator_20200125185322](https://user-images.githubusercontent.com/1413378/73130059-4c925180-3fa6-11ea-8641-68c91c29135c.png)
+    Under connections, add a new UDP connection at `0.0.0.0:65500`. Make sure to check _Receive Input on this Port_.
 
-Click _OK_ and close the _Options_ window. You can (but shouldn't have to) confirm that OpenCPN is listening by using `netstat` from the `net-tools` package:
-```bash
-$ sudo netstat -lp | grep opencpn
-udp        0      0 0.0.0.0:65500           0.0.0.0:*                           14613/opencpn      
-```
+    ![DeepinSkjermbilde_Navigator_20200125185322](https://user-images.githubusercontent.com/1413378/73130059-4c925180-3fa6-11ea-8641-68c91c29135c.png)
 
-3. **Run the mock ROS nodes**
-Run the following commands in (preferably in separate terminals, or use `screen` or `tmux`)
+    Click _OK_ and close the _Options_ window. You can (but shouldn't have to) confirm that OpenCPN is listening by using `netstat` from the `net-tools` package:
+    ```bash
+    $ sudo netstat -lp | grep opencpn
+    udp        0      0 0.0.0.0:65500           0.0.0.0:*                           14613/opencpn      
+    ```
+
+3. **Run the mock ROS nodes**: Run the following commands in (preferably in separate terminals, or use `screen` or `tmux`)
 
     ```bash
     roscore
@@ -62,25 +64,23 @@ Run the following commands in (preferably in separate terminals, or use `screen`
     rosrun local_pathfinding MOCK_UDP_bridge.py
     ```
 
-4. **Launch OpenCPN**
-The boats should now be visible in the OpenCPN map. The yellow arrows are AIS units.
-![DeepinSkjermbilde_Navigator_20200126225929](https://user-images.githubusercontent.com/1413378/73155457-973bc880-408f-11ea-8228-d449d85b00dd.png)
+4. **Launch OpenCPN**: The boats should now be visible in the OpenCPN map. The yellow arrows are AIS units.
 
+    ![DeepinSkjermbilde_Navigator_20200126225929](https://user-images.githubusercontent.com/1413378/73155457-973bc880-408f-11ea-8228-d449d85b00dd.png)
 
-5. **BONUS: Configure OpenCPN to show wind direction and speed**
-Open the _Options_ window again, open the _Plugins_ tab. Enable the _Dashboard_ plugin, and hit _Preferences_.
-![DeepinSkjermbilde_urxvt_20200126213457](https://user-images.githubusercontent.com/1413378/73152252-0d3a3280-4084-11ea-961e-2a810e224d14.png)
+5. **BONUS: Configure OpenCPN to show wind direction and speed**: Open the _Options_ window again, open the _Plugins_ tab. Enable the _Dashboard_ plugin, and hit _Preferences_.
 
-Enable _Show this dashboard_, and add the _True Wind Angle and Speed_ instrument. Remove the others. Hit _OK_, and finally hit _OK_ again to close the _Options_ window.
-![DeepinSkjermbilde_urxvt_20200126213601](https://user-images.githubusercontent.com/1413378/73152281-25aa4d00-4084-11ea-8f63-709ff6dd278d.png)
+    ![DeepinSkjermbilde_urxvt_20200126213457](https://user-images.githubusercontent.com/1413378/73152252-0d3a3280-4084-11ea-961e-2a810e224d14.png)
+
+    Enable _Show this dashboard_, and add the _True Wind Angle and Speed_ instrument. Remove the others. Hit _OK_, and finally hit _OK_ again to close the _Options_ window.
+    ![DeepinSkjermbilde_urxvt_20200126213601](https://user-images.githubusercontent.com/1413378/73152281-25aa4d00-4084-11ea-8f63-709ff6dd278d.png)
 
 </p>
 </details>
-</h3>
 
 ## Arguments for all.launch
 
-All of the arguments below are optional for `all.launch`. Below is a non-exhaustive list of the arguments.
+All of the arguments for `all.launch` are optional. Below is a non-exhaustive list of the arguments:
 
 * `speedup` - Float value that changes the speed at which the simulation is run. Default: `1.0`
 
@@ -100,7 +100,33 @@ All of the arguments below are optional for `all.launch`. Below is a non-exhaust
 
 ## Run a specific saved pathfinding scenario
 
-Instructions to run pathfinding unit tests can be found [here](json/README.md).
+### Instructions to run pathfinding unit tests
+
+<details><summary>Click me to expand</b></summary>
+<p>
+
+ais\_file - sets AIS boat positions, speeds, and directions
+
+gps\_file - sets sailbot's initial position latlon
+
+goal\_file - sets the goal latlon (note: this is the final goal, not necessarily the first waypoint of the global path if it is sufficiently far away from the sailbot start
+
+wind\_file - sets the initial wind speed and direction
+
+#### How to run an integration test
+
+* Source the workspace
+* Navigate to a json test directory eg: `cd json/obstacles-currently-btwn-moving-away_goal-south_wind-east`
+* Run pathfinding with the json files in this directory: `roslaunch local_pathfinding all.launch ais_file:=$(pwd)/myAIS.json gps_file:=$(pwd)/myGPS.json goal_file:=$(pwd)/myGoal.json wind_file:=$(pwd)/myWind.json`
+
+Each test directory name describes the obstacles, goal, and wind setup for each test.
+
+#### How to create your own files
+
+You can create your own unit test files by copying the json files here, or by starting a simulation and then running (in another terminal) `rosrun local_pathfinding json_dumper.py`, which will save the current AIS and GPS conditions into files in your current directory.
+
+</p>
+</details>
 
 ## Interacting with the simulator
 
@@ -122,7 +148,37 @@ During a simulation, you can run:
 
 * `rosparam set /obstacle_type <selected_obstacle_type>` (replace <selected_obstacle_type> with the one you want) to change the obstacle representation type. Accepted values are described in the arguments section above.
 
-* To add or remove AIS boats, you can refer to the instructions [here](python/README.md).
+### Add or remove AIS boats
+
+<details><summary>Click me to expand</b></summary>
+<p>
+
+Ensure all nodes are launched. Use `roslaunch local_pathfinding all.launch`
+
+### Add Boats
+
+Type `rostopic pub /new_boats ...` and press Tab twice to generate a message template and fill in the parameters for the ship you would like to add.
+
+### Delete Boats
+
+Type `rostopic pub /delete_boats` and press Tab twice. Fill in the ID of the boats you want to remove.
+
+### Add boats using other methods
+
+Type `rostopic pub /boat_on_path ...` and press Tab twice.
+
+specify the addType as one of the following options:
+
+1. `addType = latlon` will just publish a boat with the specified parameters in addBoat.ship
+
+2. `addType = nextWaypoint` will publish a boat at the next localWaypoint with the specified ID, heading, and speed in addBoat.ship (lat lon params are ignored)
+
+3. `addType = onBoat` will publish a boat at the current location of the Sailbot with the specified ID, heading, and speed in addBoat.ship (lat lon params are ignored)
+
+4. `addType = index` will publish a boat at localPath[addBoat.waypointIndex] with the specified ID, heading, and speed in addBoat.ship (lat lon params are ignored)
+
+</p>
+</details>
 
 ## Seeing more information about a simulation
 
