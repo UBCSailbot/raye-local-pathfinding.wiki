@@ -111,7 +111,7 @@ goal\_file - sets the goal latlon (note: this is the final goal, not necessarily
 
 wind\_file - sets the initial wind speed and direction
 
-#### How to run an integration test
+**How to run an integration test:**
 
 * Source the workspace
 * Navigate to a json test directory eg: `cd json/obstacles-currently-btwn-moving-away_goal-south_wind-east`
@@ -119,7 +119,7 @@ wind\_file - sets the initial wind speed and direction
 
 Each test directory name describes the obstacles, goal, and wind setup for each test.
 
-#### How to create your own files
+**How to create your own files:**
 
 You can create your own unit test files by copying the json files here, or by starting a simulation and then running (in another terminal) `rosrun local_pathfinding json_dumper.py`, which will save the current AIS and GPS conditions into files in your current directory.
 
@@ -153,11 +153,11 @@ During a simulation, you can run:
 
 Ensure all nodes are launched. Use `roslaunch local_pathfinding all.launch`
 
-#### Add Boats
+**Add Boats**
 
 Type `rostopic pub /new_boats ...` and press Tab twice to generate a message template and fill in the parameters for the ship you would like to add.
 
-#### Delete Boats
+**Delete Boats**
 
 Type `rostopic pub /delete_boats` and press Tab twice. Fill in the ID of the boats you want to remove.
 
