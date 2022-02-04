@@ -1,8 +1,8 @@
-# Running tests
+## Running tests
 
 To run the tests, navigate to the `catkin_ws` directory and run `catkin_make run_tests`.
 
-# Linting
+## Linting
 
 To ensure that the codebase stays clean, we will be using [flake8](https://flake8.pycqa.org/en/latest/) to enforce our style guide, which is mostly based off of [pep8](https://www.python.org/dev/peps/pep-0008/). To automate most of this process, you can use [autopep8](https://github.com/hhatto/autopep8), which is a tool that automatically resolves most style issues. Example usage is shown below. Our team has agreed upon a 120 character line limit.
 
@@ -17,7 +17,7 @@ To ensure that the codebase stays clean, we will be using [flake8](https://flake
     flake8 --statistics --max-line-length 120 <path_to_file>
     ```
 
-## Setup linting on VS Code
+### Setup linting on VS Code
 
 1. Open the Command Palette (Ctrl+Shift+P) and enter and select Preferences: Open Settings (JSON)
 2. This opens the settings.json file. Add the following lines somewhere after the first line and before the last line, then save it
@@ -39,6 +39,6 @@ To ensure that the codebase stays clean, we will be using [flake8](https://flake
 
     ![image](https://user-images.githubusercontent.com/65756895/152586861-4ea220da-0de2-4391-acef-f381eaa03380.png)
 
-# Continuous Integration
+## Continuous Integration
 
 To ensure that the code continues to work as we make changes, we have setup continuous integration with CircleCI. It pulls the Dockerhub image for ROS and OMPL, sets up the workspace, and runs the lint and tests. Click [here](https://github.com/UBCSailbot/local-pathfinding/blob/master/.circleci/config.yml) to see how this is done.
