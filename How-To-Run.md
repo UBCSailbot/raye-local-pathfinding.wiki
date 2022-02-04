@@ -20,11 +20,13 @@ The local path visualizer creates a visualization of the system, which is shown 
 
 ![Figure_1-1](https://user-images.githubusercontent.com/26510814/125178013-89033e80-e195-11eb-95f3-0143269f00fa.png)
 
-You can also open OpenCPN to visualize the path finding progression over the entire map. The OpenCPN set up instructions can be found [here](install/visualisation.md)
+### OpenCPN
+
+You can also open OpenCPN to visualize the path finding progression over the entire map.
 
 ![opencpn_visualizer](https://user-images.githubusercontent.com/26510814/125177064-cb288200-e18d-11eb-8ffd-29df13ef60e3.png)
 
-### How to setup OpenCPN for visualisation
+#### How to setup OpenCPN for visualisation
 
 <details><summary>Click me to expand</b></summary>
 <p>
