@@ -26,7 +26,7 @@ You can also open OpenCPN to visualize the path finding progression over the ent
 
 ![opencpn_visualizer](https://user-images.githubusercontent.com/26510814/125177064-cb288200-e18d-11eb-8ffd-29df13ef60e3.png)
 
-#### How to setup OpenCPN for visualisation
+#### How to setup OpenCPN
 
 <details><summary>Click me to expand</b></summary>
 <p>
