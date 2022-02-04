@@ -38,7 +38,7 @@ roslaunch local_pathfinding <launch file> wandb:=true <other launch arguments>
     wandb sync <path to run directory>
     ``` 
     - Run directories can be found in `~/.ros/wandb/`
-    - The most recent run directory is pointed to by the symbolic link `latest-run`: `wandb sync ~/.ros/wandb/latest-run`
+    - The run directory of the latest run is pointed to by the symbolic link `latest-run`: `wandb sync ~/.ros/wandb/latest-run`
 
 # Bugs
 ## protobuf version incompatible
