@@ -1,4 +1,4 @@
-Run the installation instructions [here](https://github.com/UBCSailbot/local-pathfinding/wiki/Installation-Instructions) before running.
+Run the installation instructions [here](https://github.com/UBCSailbot/local-pathfinding/wiki/How-To-Install) before running.
 
 ## Running Local Pathfinding Main Loop + Mock Inputs + Visualizer 
 
