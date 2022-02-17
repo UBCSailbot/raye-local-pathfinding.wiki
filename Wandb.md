@@ -1,22 +1,11 @@
 Wandb Homepage: https://wandb.ai/home
 
 ## Login
-Login to Wandb using Python's interactive mode
-``` console
-$ python
-Python 2.7.17 (default, Feb 27 2021, 15:10:58) 
-[GCC 7.5.0] on linux2
-Type "help", "copyright", "credits" or "license" for more information.
->>> import wandb
->>> wandb.init()
-wandb: (1) Create a W&B account
-wandb: (2) Use an existing W&B account
-wandb: (3) Don't visualize my results
-wandb: Enter your choice: 2
-wandb: You chose 'Use an existing W&B account'
-wandb: You can find your API key in your browser here: https://wandb.ai/authorize
-wandb: Paste an API key from your profile and hit enter: 
+Login to Wandb
 ```
+wandb login
+```
+- Use `wandb login --relogin` to force relogin
 
 ## Usage
 Set the `wandb` launch argument to true
