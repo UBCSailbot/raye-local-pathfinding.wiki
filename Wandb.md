@@ -1,4 +1,4 @@
-Wandb Homepage: https://wandb.ai/home
+Wandb is used to log, visualize, and analyze data from sensors and our software.
 
 ## Login
 Login to Wandb
@@ -6,6 +6,7 @@ Login to Wandb
 wandb login
 ```
 - Use `wandb login --relogin` to force relogin
+- Requires creating an account and joining the [sailbot team](https://wandb.ai/sailbot)
 
 ## Usage
 Set the `wandb` launch argument to true
