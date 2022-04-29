@@ -14,22 +14,31 @@ Set the `wandb` launch argument to true
 roslaunch local_pathfinding <launch file> wandb:=true <other launch arguments>
 ```
 
-### Changing Projects
-1. Create the project on the Wandb website if it does not yet exist
-2. Update the `project` argument of `wandb.init()` in [`python/wandb_log.py`](https://github.com/UBCSailbot/local-pathfinding/blob/master/python/wandb_log.py)
+This plots various attributes to our Wandb page in real time. In the [projects tab](https://wandb.ai/sailbot/projects), you will
+see 2 projects updating every few seconds: `stats` and `latlon_plots-<start time>`
+- `stats`: various attributes that are updated every second, including sensor data, path cost, and speed
+- `latlon_plots-<start time>`: latlon plots of Raye's position, local waypoints, and closest ships over time
+    ![image](https://user-images.githubusercontent.com/43914841/165871454-4981db51-4062-4bcd-8597-c1da66c7c94f.png)
+
+Notes:
+- The `stats` run corresponding to a particular `latlon_plots-<start time>` project will have a start time in the name that is within a couple seconds
+- Visualize one `stats` run at a time, but visualize all `latlon_plots-<start time>` runs
+- You will have to zoom in to the latlon plots quite a bit to see the changes over short periods of time
 
 ### Running Offline
 1. Set the `WANDB_MODE` environment variable to `offline`: 
     ```
     export WANDB_MODE=offline
     ```
-    - Check the value with `printenv WANDB_MODE`
-2. Sync the run
-    ```
-    wandb sync <path to run directory>
-    ``` 
-    - Run directories can be found in `~/.ros/wandb/`
-    - The run directory of the latest run is pointed to by the symbolic link `latest-run`: `wandb sync ~/.ros/wandb/latest-run`
+    - Check its value with `printenv WANDB_MODE`
+2. Run local pathfinding as usual: `roslaunch ...`
+3. Sync the run
+    1. Navigate to the `scripts/` directory
+    2. Run the helper script to sync run statistics and latlon plots
+        ```
+        ./wandb_sync_dir.bash ~/.ros/stats/latest-dir
+        ./wandb_sync_dir.bash ~/.ros/latlon_plots/latest-dir
+        ```
 
 ## Bugs
 ### protobuf version incompatible
