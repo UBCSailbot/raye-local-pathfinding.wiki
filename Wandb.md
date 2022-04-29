@@ -32,7 +32,7 @@ Notes:
     ```
     - Check its value with `printenv WANDB_MODE`
 2. Run local pathfinding as usual: `roslaunch ...`
-3. Sync the projects
+3. Sync the projects to our Wandb page once connected to internet
     1. Navigate to the `scripts/` directory
     2. Run the helper script to sync run statistics and latlon plots
         ```
