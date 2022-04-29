@@ -39,6 +39,7 @@ Notes:
         ./wandb_sync_dir.bash ~/.ros/stats/latest-dir
         ./wandb_sync_dir.bash ~/.ros/latlon_plots/latest-dir
         ```
+        - Note: syncing `latlon_plots` can take up to 10 seconds per run. If planning to run local pathfinding for a long time, consider increasing the run period, [`UPDATE_TIME_SECONDS`](https://github.com/UBCSailbot/local-pathfinding/blob/099a29bb4c30e6c3ed6249f9d937d9e70230fac2/python/wandb_log_latlon_plots.py#L12)
 
 ## Bugs
 ### protobuf version incompatible
