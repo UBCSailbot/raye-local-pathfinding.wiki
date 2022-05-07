@@ -100,7 +100,7 @@ All of the arguments for `all.launch` are optional. Below is a non-exhaustive li
 
 * `land_mass_file` - String value that is the path (relative to this repo's root directory) to a CSV land mass file. Default `""`, no land mass.
     * Creating land mass files: https://github.com/UBCSailbot/local-pathfinding/pull/240#issuecomment-934127381
-    * Example: `land_mass_file:=land_masses/land_mass_2.csv`
+    * Example: `land_mass_file:="land_masses/land_mass_2.csv"`
 
 ### Run a specific saved pathfinding scenario
 
