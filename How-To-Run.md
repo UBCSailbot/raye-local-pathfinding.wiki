@@ -98,6 +98,13 @@ All of the arguments for `all.launch` are optional. Below is a non-exhaustive li
 
 * `wandb` - Bool value that sets if data should be logged to [wandb](https://wandb.ai/ubcsailbot) for analysis. Need to login with UBC Sailbot credentials to log. Default: `false`.
 
+* `land_mass_file` - String value that is the path (relative to this repo's root directory) to a land mass file.
+    * Creating land mass files: https://github.com/UBCSailbot/local-pathfinding/pull/240#issuecomment-934127381
+
+```sh
+roslaunch local_pathfinding all.launch land_mass_file:=land_masses/land_mass_2.csv
+```
+
 ### Run a specific saved pathfinding scenario
 
 <details><summary>Click me to expand</b></summary>
