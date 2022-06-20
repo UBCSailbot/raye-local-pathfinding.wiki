@@ -16,7 +16,8 @@ roslaunch local_pathfinding <launch file> wandb:=true <other launch arguments>
 
 This plots various attributes to our Wandb page in real time. In the [projects tab](https://wandb.ai/sailbot/projects), you will
 see 2 projects updating every few seconds: `stats` and `latlon_plots-<start time>`
-- `stats`: various attributes that are updated every second, including sensor data, path cost, and speed
+- [`stats`](https://wandb.ai/sailbot/stats): various attributes that are updated every second, including sensor data, path cost, and speed
+    - The [Filters](https://wandb.ai/sailbot/stats/reports/Filters--VmlldzoyMTk1NjU4) report plots the raw sensor data along with its filtered values
 - `latlon_plots-<start time>`: latlon plots of Raye's position, local waypoints, and closest ships over time
     ![image](https://user-images.githubusercontent.com/43914841/165871454-4981db51-4062-4bcd-8597-c1da66c7c94f.png)
 
