@@ -1,1 +1,1 @@
-See the latest PR: https://github.com/UBCSailbot/local-pathfinding/pull/283
+For a description of the filters used, conversions done, and configuration options, see the latest PR: https://github.com/UBCSailbot/local-pathfinding/pull/283
